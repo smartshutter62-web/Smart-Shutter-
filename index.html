@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سمارت شتر | شتر رولر كهرباء وتركيب في القاهرة والجيزة</title>
-<meta name="description" content="سمارت شتر: توريد وتركيب شتر رولر بمواتير كهرباء وشيش حصيرة في القاهرة والجيزة. اطلب عرض سعر على واتساب.">
+<meta name="description" content="سمارت شتر: توريد وتركيب شتر رولر بمواتير كهرباء وشيش حصيرة في القاهرة والجيزة. اطلب عرض سعر على واتساب. ضمان ٥ سنين على المواتير وخدمة صيانة.">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="سمارت شتر | شتر رولر كهرباء">
 <meta property="og:description" content="توريد وتركيب شتر رولر بمواتير كهرباء وشيش حصيرة في القاهرة والجيزة. اطلب عرض سعر على واتساب.">
@@ -32,6 +32,13 @@ h2{color:var(--teal);font-size:1.4rem;margin:0 0 16px;border-right:5px solid var
 .card p{margin:0}
 ol{padding-right:20px;margin:0}
 .gal{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.gal img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.frm{display:grid;gap:12px;max-width:560px}
+.frm label{font-weight:700;color:var(--teal);display:block;margin-bottom:4px}
+.frm input,.frm textarea{width:100%;font:inherit;padding:12px;border:1px solid #c5d3d6;border-radius:10px;background:#fff}
+.frm textarea{min-height:110px}
+.frm button{border:0;cursor:pointer;font:inherit}
+.note{font-size:.9rem;color:#5b6b6f;margin:0}
+.why{list-style:none;padding:0;margin:0;display:grid;gap:12px}.why li{background:var(--soft);border-radius:12px;padding:14px 16px;border-right:5px solid var(--teal)}.why b{color:var(--teal)}
 .cta{background:var(--teal);color:#fff;text-align:center;padding:40px 0}
 .cta h2{color:#fff;border:0;padding:0}
 .cta a.phone{color:#fff;display:block;margin-top:14px;font-size:1.2rem;direction:ltr}
@@ -51,9 +58,22 @@ footer{text-align:center;padding:18px;font-size:.9rem;color:#5b6b6f}
 <section><div class="wrap">
 <h2>خدماتنا</h2>
 <div class="grid">
-<div class="card"><h3>شيش حصيرة</h3><p>شيش حصيرة للشبابيك بموتور كهرباء.</p></div>
+<div class="card"><h3>شيش حصيرة</h3><p>شيش حصيرة للشبابيك، بموتور كهرباء أو يدوي.</p></div>
+<div class="card"><h3>صيانة الشيش الحصيرة</h3><p>خدمة صيانة للشيش الحصيرة على إيد فنيين متخصصين.</p></div>
 <div class="card"><h3>تركيب</h3><p>توريد وتركيب على المقاسات الفعلية لمكانك.</p></div>
 </div></div></section>
+
+<section><div class="wrap">
+<h2>ليه سمارت شتر</h2>
+<ul class="why">
+<li><b>خبرة ٧ سنين في المجال</b></li>
+<li><b>فنيين متخصصين</b></li>
+<li><b>مكونات مصنع النيل</b><br>بنشتغل بمكونات مصنع النيل.</li>
+<li><b>مواتير إيطالية</b><br>مواتير إيطالية للتشغيل بالكهرباء.</li>
+<li><b>كهرباء أو يدوي</b><br>تقدر تختار التشغيل بالموتور أو اليدوي.</li>
+<li><b>ضمان ٥ سنين على المواتير</b></li>
+</ul>
+</div></section>
 
 <section><div class="wrap">
 <h2>من شغلنا</h2>
@@ -68,10 +88,23 @@ footer{text-align:center;padding:18px;font-size:.9rem;color:#5b6b6f}
 <img src="work8.jpg" alt="شتر رولر مركب" loading="lazy">
 </div></div></section>
 
+<section><div class="wrap">
+<h2>اطلب عرض سعر</h2>
+<p class="note" style="margin-bottom:14px">املأ البيانات واضغط الزرار، هيفتح واتساب برسالة جاهزة تبعتها لنا.</p>
+<form class="frm" id="quote" onsubmit="return false">
+<div><label for="f-name">الاسم</label><input id="f-name" autocomplete="name"></div>
+<div><label for="f-area">المنطقة (القاهرة أو الجيزة والحي)</label><input id="f-area"></div>
+<div><label for="f-count">عدد الفتحات</label><input id="f-count" inputmode="numeric"></div>
+<div><label for="f-sizes">المقاسات (العرض × الارتفاع) وأي ملاحظات</label><textarea id="f-sizes"></textarea></div>
+<button type="button" id="f-send" class="btn">ابعت الطلب على واتساب</button>
+<p class="note">بياناتك بتتبعت بس لما تضغط إرسال في واتساب، ومش بنحفظها في الموقع.</p>
+</form>
+</div></section>
+
 <section style="background:var(--soft)"><div class="wrap">
 <h2>إزاي تطلب</h2>
 <ol>
-<li>ابعتلنا على واتساب مقاسات الفتحات (العرض × الارتفاع) وعددها.</li>
+<li>املأ الفورم أو ابعتلنا على واتساب مقاسات الفتحات (العرض × الارتفاع) وعددها.</li>
 <li>هنرد عليك بعرض سعر.</li>
 <li>لو وافقت، نحدد ميعاد التركيب.</li>
 </ol>
@@ -89,5 +122,19 @@ footer{text-align:center;padding:18px;font-size:.9rem;color:#5b6b6f}
 </div></div>
 <footer>© سمارت شتر</footer>
 <a class="fab" href="https://wa.me/201110721272">واتساب</a>
+<script>
+function buildQuote(v){
+var l=['أهلاً، عايز عرض سعر من سمارت شتر.'];
+if(v.name)l.push('الاسم: '+v.name);
+if(v.area)l.push('المنطقة: '+v.area);
+if(v.count)l.push('عدد الفتحات: '+v.count);
+if(v.sizes)l.push('المقاسات وملاحظات: '+v.sizes);
+return 'https://wa.me/201110721272?text='+encodeURIComponent(l.join('\n'));
+}
+document.getElementById('f-send').addEventListener('click',function(){
+var g=function(i){return document.getElementById(i).value.trim()};
+window.location.href=buildQuote({name:g('f-name'),area:g('f-area'),count:g('f-count'),sizes:g('f-sizes')});
+});
+</script>
 </body>
 </html>
