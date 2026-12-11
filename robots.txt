@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smartshutter62-web.github.io/Smart-Shutter-/sitemap.xml
