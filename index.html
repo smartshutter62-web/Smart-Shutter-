@@ -548,6 +548,12 @@ ul,ol{margin:0;padding:0}
                   وبناخد أصغر عزم يغطيها.
                   سقوفات 60 لحد 120Nm محسوبة بنسبة ASA اللي عمرو وافق عليها
                   (17 كجم لكل 10Nm)، مش أرقام منشورة لكل موديل. الأسعار من عمرو.
+   manualPerOpening: سعر الموتور/الميكانيزم اليدوي للفتحة الواحدة (رقم قاله عمرو).
+                    بيتحسب مرة لكل فتحة، من غير عزم.
+                    null = التشغيل اليدوي مش بيظهر للزائر.
+   manualMaxKg: أقصى وزن للفتحة الواحدة على التشغيل اليدوي (رقم قاله عمرو).
+                    الفتحة الأتقل من كده مش بتتحسب يدوي، بتروح معاينة في الموقع.
+                    null = من غير حد.
    minPerOpening: أقل سعر للفتحة الواحدة (اختياري، null = من غير حد أدنى).
    spread: هامش التقدير على سعر المتر بس (0.095 = +-9.5%)، الموتور بسعره بالظبط.
    hideWhenEmpty: true = البلوك يختفي طول ما مفيش نوع شريحة بسعر كامل.
@@ -591,6 +597,8 @@ var PRICE_CONFIG = {
     100: { maxKg: 170, price: 6200 },
     120: { maxKg: 204, price: 6700 }
   },
+  manualPerOpening: 2200,
+  manualMaxKg: 60,
   minPerOpening: null,
   spread: 0.095,
   hideWhenEmpty: false
@@ -640,7 +648,10 @@ function torquesComplete(){
 var ks=torques();
 return ks.length>0&&ks.every(function(k){return typeof PRICE_CONFIG.motorByTorque[k].price==='number';});
 }
-function motorOk(k){return k==='manual'||torquesComplete();}
+function motorOk(k){
+if(k==='manual')return typeof PRICE_CONFIG.manualPerOpening==='number';
+return torquesComplete();
+}
 function slatKey(){var el=form.querySelector('input[name="c-slat"]:checked');return el?el.value:'bk';}
 function slatOf(sk){return (PRICE_CONFIG.slats||{})[sk]||null;}
 function kgOf(s){
@@ -701,8 +712,11 @@ var area=0,motors=0,over=[],missing=false;
 if(ready&&valid.length){
 valid.forEach(function(r){
 var a=r.w*r.h/10000;
-if(motor==='manual'){area+=a;return;}
 var wt=a*kg;
+if(motor==='manual'){
+if(typeof PRICE_CONFIG.manualMaxKg==='number'&&wt>PRICE_CONFIG.manualMaxKg){over.push(r);return;}
+area+=a;motors+=PRICE_CONFIG.manualPerOpening;return;
+}
 var t=torqueFor(wt);
 if(t==null){over.push(r);return;}
 var p=PRICE_CONFIG.motorByTorque[t].price;
@@ -716,7 +730,7 @@ if(!ready){pending('السعر لسه مش محدد للاختيار ده. اب�
 if(!valid.length){pending('اكتب عرض وارتفاع كل فتحة بالسنتيمتر.');return;}
 if(missing){pending('سعر الموتور للوزن ده لسه مش محدد. ابعت مقاساتك على واتساب وهنرد عليك.');return;}
 var priced=valid.length-over.length;
-if(!priced){setPending('محتاجة معاينة','المقاسات دي أكبر من أكبر موتور عندنا، ومحتاجة معاينة في الموقع قبل ما نحدد السعر.');return;}
+if(!priced){setPending('محتاجة معاينة',motor==='manual'?'المقاسات دي وزنها أكبر من حد التشغيل اليدوي، ومحتاجة معاينة في الموقع قبل ما نحدد السعر.':'المقاسات دي أكبر من أكبر موتور عندنا، ومحتاجة معاينة في الموقع قبل ما نحدد السعر.');return;}
 var system=area*rate;
 var sp=Math.abs(PRICE_CONFIG.spread)||0;
 var lo=system*(1-sp)+motors;
@@ -727,7 +741,7 @@ valueEl.innerHTML='من '+fmt(lo)+' لـ '+fmt(hi)+'<span class="cur">'+PRICE_CO
 noteEl.textContent='تقدير لـ '+ar(priced)+' فتحة، بمساحة إجمالية '+area.toFixed(1)+' م².';
 if(over.length&&warnEl){
 warnEl.hidden=false;
-warnEl.textContent=(over.length===1?'فتحة':'عدد '+ar(over.length)+' فتحات')+' مقاساتها أكبر من أكبر موتور عندنا، محتاجة معاينة في الموقع ومش داخلة في التقدير.';
+warnEl.textContent=(over.length===1?'فتحة':'عدد '+ar(over.length)+' فتحات')+(motor==='manual'?' وزنها أكبر من حد التشغيل اليدوي، محتاجة معاينة في الموقع ومش داخلة في التقدير.':' مقاساتها أكبر من أكبر موتور عندنا، محتاجة معاينة في الموقع ومش داخلة في التقدير.');
 }
 }
 /* إخفاء أي نوع شريحة أو تشغيل لسه من غير سعر كامل */
