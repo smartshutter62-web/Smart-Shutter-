@@ -237,12 +237,65 @@ ul,ol{margin:0;padding:0}
 .fab svg{width:27px;height:27px}
 @media(min-width:900px){.fab{width:60px;height:60px;inset-inline-start:24px;bottom:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ===== nav v2: sticky header, section nav, mobile drawer, active section ===== */
+html{scroll-padding-top:calc(var(--head-h,64px) + 14px)}
+.site-head{transition:box-shadow .2s ease,border-color .2s ease}
+.site-head.is-stuck{box-shadow:0 14px 34px -26px rgba(6,30,35,.65);border-bottom-color:var(--line2)}
+.head-prog{position:absolute;inset-inline:0;bottom:0;height:2px;pointer-events:none;overflow:hidden}
+.head-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f9a06f,var(--orange));transform:scaleX(0);transform-origin:100% 50%;transition:transform .1s linear}
+.head-dots{position:absolute;inset-inline:0;bottom:0;display:none;gap:2px;pointer-events:none}
+.head-dots b{display:block;flex:1 1 0;height:3px;background:rgba(2,74,89,.13);transition:background .2s}
+.head-dots b.on{background:var(--orange)}
+.head-in{position:relative;z-index:2;gap:10px}
+.head-right{gap:10px}
+.nav{gap:2px}
+.nav a{position:relative;font-size:.93rem;padding:9px 11px;border-bottom:0;border-radius:9px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:var(--deep);background:rgba(2,74,89,.06)}
+.nav a[aria-current]{color:var(--deep);background:rgba(242,114,67,.11)}
+.nav a[aria-current]::after{content:"";position:absolute;inset-inline:11px;bottom:3px;height:2px;border-radius:2px;background:var(--orange)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.calc-chip{display:none;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--deep);font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s}
+.calc-chip svg{width:17px;height:17px;color:var(--orange);flex:0 0 auto}
+.calc-chip:hover{border-color:var(--orange);background:#fff8f4}
+.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--deep);cursor:pointer;font-family:inherit;transition:border-color .2s,background .2s}
+.menu-btn:hover{border-color:var(--orange)}
+.menu-btn .bars{position:relative;display:block;width:18px;height:12px}
+.menu-btn .bars i{position:absolute;inset-inline:0;height:2px;border-radius:2px;background:currentColor;transition:top .18s ease,transform .18s ease,opacity .18s ease}
+.menu-btn .bars i:nth-child(1){top:0}
+.menu-btn .bars i:nth-child(2){top:5px}
+.menu-btn .bars i:nth-child(3){top:10px}
+.site-head.drawer-open .menu-btn{background:var(--ivory);border-color:var(--orange)}
+.site-head.drawer-open .menu-btn .bars i:nth-child(1){top:5px;transform:rotate(45deg)}
+.site-head.drawer-open .menu-btn .bars i:nth-child(2){opacity:0}
+.site-head.drawer-open .menu-btn .bars i:nth-child(3){top:5px;transform:rotate(-45deg)}
+/* mobile drawer: overlays the page, never changes header height, never locks scroll */
+.drawer{position:absolute;top:100%;inset-inline:0;z-index:1;background:#fff;border-bottom:1px solid var(--line2);box-shadow:0 26px 46px -32px rgba(6,30,35,.6);padding:10px clamp(14px,4.5vw,24px) 14px;max-height:min(72vh,560px);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.site-head.drawer-open .drawer{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.drawer nav{display:grid;gap:2px}
+.drawer .d-link{position:relative;display:flex;align-items:center;padding:12px 12px;border-radius:10px;font-size:1rem;font-weight:700;color:var(--ink);text-decoration:none;transition:background .18s,color .18s}
+.drawer .d-link:hover{background:var(--ivory)}
+.drawer .d-link[aria-current]{background:var(--ivory);color:var(--deep)}
+.drawer .d-link[aria-current]::before{content:"";position:absolute;inset-inline-start:5px;top:50%;margin-top:-9px;width:3px;height:18px;border-radius:3px;background:var(--orange)}
+@media(max-width:979px){
+.nav{display:none}
+.head-dots{display:flex}
+.head-prog{display:none}
+.calc-chip{display:inline-flex}
+.menu-btn{display:inline-flex}
+.head-cta{padding:0 14px;height:38px;font-size:.9rem}
+.head-cta svg{width:18px;height:18px}
+}
+@media(max-width:359px){.head-cta .cta-label{display:none}.head-cta{width:38px;height:38px;padding:0;border-radius:10px}}
+@media(min-width:980px){.drawer{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">تخطى للمحتوى</a>
 
-<header class="site-head">
+<header class="site-head" id="siteHead">
+<div class="head-prog" aria-hidden="true"><i id="headProg"></i></div>
+<div class="head-dots" id="headDots" aria-hidden="true"></div>
 <div class="wrap head-in">
 <a class="brand" href="#" aria-label="سمارت شتر - الصفحة الرئيسية"><img src="logo.jpg" alt="شعار سمارت شتر - شيش حصيرة في القاهرة والجيزة" width="583" height="340"></a>
 <div class="head-right">
@@ -250,14 +303,27 @@ ul,ol{margin:0;padding:0}
 <a href="#services">خدماتنا</a>
 <a href="#why">ليه سمارت شتر</a>
 <a href="#work">من شغلنا</a>
+<a href="#calc">حاسبة السعر</a>
 <a href="#areas">مناطق الخدمة</a>
 <a href="#faq">أسئلة شائعة</a>
 </nav>
-<a class="btn btn-primary btn-sm" href="https://wa.me/201110721272?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B4%D9%8A%D8%B4%20%D8%AD%D8%B5%D9%8A%D8%B1%D8%A9">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.9a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.35c0-4.52 3.68-8.19 8.2-8.19a8.16 8.16 0 0 1 8.18 8.2c0 4.51-3.67 8.18-8.19 8.18Zm4.49-6.13c-.25-.13-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.69 2.7 4.1 3.68 2.4.98 2.4.65 2.84.61.43-.04 1.4-.57 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.28Z"/></svg>
-عرض سعر
-</a>
+<div class="head-actions">
+<a class="calc-chip" href="#calc" aria-label="حاسبة السعر"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="2.5" width="16" height="19" rx="2.6"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg><span>احسب</span></a>
+<a class="btn btn-primary btn-sm head-cta" href="https://wa.me/201110721272?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B4%D9%8A%D8%B4%20%D8%AD%D8%B5%D9%8A%D8%B1%D8%A9"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.84 9.84 0 0 0 4.68 1.2c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.9a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.35c0-4.52 3.68-8.19 8.2-8.19a8.16 8.16 0 0 1 8.18 8.2c0 4.51-3.67 8.18-8.19 8.18Zm4.49-6.13c-.25-.13-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.69 2.7 4.1 3.68 2.4.98 2.4.65 2.84.61.43-.04 1.4-.57 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.28Z"/></svg><span class="cta-label">عرض سعر</span></a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteDrawer" aria-label="فتح قائمة الأقسام"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div>
+</div>
+</div>
+<div class="drawer" id="siteDrawer" role="dialog" aria-label="أقسام الصفحة" aria-modal="false">
+<nav aria-label="أقسام الصفحة">
+<a class="d-link" href="#services">خدماتنا</a>
+<a class="d-link" href="#why">ليه سمارت شتر</a>
+<a class="d-link" href="#work">من شغلنا</a>
+<a class="d-link" href="#calc">حاسبة السعر</a>
+<a class="d-link" href="#areas">مناطق الخدمة</a>
+<a class="d-link" href="#faq">أسئلة شائعة</a>
+<a class="d-link" href="#quote">اطلب عرض سعر</a>
+</nav>
 </div>
 </header>
 
@@ -774,6 +840,80 @@ update();
 if(PRICE_CONFIG.hideWhenEmpty&&!publishReady()){
 if(section)section.style.display='none';
 }
+})();
+</script>
+
+<script>
+/* nav v2: sticky header height, drawer open/close, active section, scroll progress.
+   Navigation only. Nothing here touches the calculator, the pricing config or the page copy. */
+(function(){
+var head=document.getElementById('siteHead');
+var btn=document.getElementById('menuBtn');
+var drawer=document.getElementById('siteDrawer');
+var prog=document.getElementById('headProg');
+var dots=document.getElementById('headDots');
+if(!head||!btn||!drawer)return;
+var desk=[].slice.call(head.querySelectorAll('.nav a'));
+var mob=[].slice.call(drawer.querySelectorAll('.d-link'));
+var links=desk.concat(mob);
+var root=document.documentElement;
+
+function setHeadH(){root.style.setProperty('--head-h',head.offsetHeight+'px');}
+setHeadH();
+window.addEventListener('resize',setHeadH);
+window.addEventListener('orientationchange',setHeadH);
+if(window.ResizeObserver){new ResizeObserver(setHeadH).observe(head);}
+
+function isOpen(){return head.classList.contains('drawer-open');}
+function openDrawer(){head.classList.add('drawer-open');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','غلق قائمة الأقسام');}
+function closeDrawer(back){head.classList.remove('drawer-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','فتح قائمة الأقسام');if(back)btn.focus();}
+btn.addEventListener('click',function(e){e.stopPropagation();if(isOpen()){closeDrawer(false);}else{openDrawer();}});
+drawer.addEventListener('click',function(e){if(e.target.closest('a'))closeDrawer(false);});
+document.addEventListener('click',function(e){if(isOpen()&&!head.contains(e.target))closeDrawer(false);});
+document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&isOpen()){e.preventDefault();closeDrawer(true);}});
+window.addEventListener('resize',function(){if(window.innerWidth>=980&&isOpen())closeDrawer(false);});
+
+var lastY=window.pageYOffset;
+window.addEventListener('scroll',function(){
+  var y=window.pageYOffset;
+  if(isOpen()&&Math.abs(y-lastY)>6)closeDrawer(false);
+  lastY=y;
+},{passive:true});
+
+var map={};
+links.forEach(function(a){var id=a.getAttribute('href');if(!id||id.charAt(0)!=='#')return;(map[id.slice(1)]=map[id.slice(1)]||[]).push(a);});
+var secs=[];
+[].slice.call(document.querySelectorAll('main section[id]')).forEach(function(el){if(map[el.id])secs.push(el);});
+var dotEls={};
+if(dots){secs.forEach(function(el){var b=document.createElement('b');dots.appendChild(b);dotEls[el.id]=b;});}
+var activeId=null;
+function apply(id){
+  links.forEach(function(a){
+    if(id&&a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','location');}
+    else{a.removeAttribute('aria-current');}
+  });
+  for(var k in dotEls){dotEls[k].className=(k===id)?'on':'';}
+}
+var raf=false;
+function tick(){
+  raf=false;
+  var y=window.pageYOffset;
+  var line=head.offsetHeight+18;
+  var cur=null;
+  for(var i=0;i<secs.length;i++){
+    if(secs[i].getBoundingClientRect().top<=line){cur=secs[i].id;}else{break;}
+  }
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max>0&&y>=max-4&&secs.length)cur=secs[secs.length-1].id;
+  if(cur!==activeId){activeId=cur;apply(cur);}
+  if(y>6){head.classList.add('is-stuck');}else{head.classList.remove('is-stuck');}
+  if(prog){prog.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,y/max)):0)+')';}
+}
+function onScroll(){if(!raf){raf=true;window.requestAnimationFrame(tick);}}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+window.addEventListener('load',onScroll);
+tick();
 })();
 </script>
 </body>
