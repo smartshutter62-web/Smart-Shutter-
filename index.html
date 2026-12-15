@@ -289,6 +289,42 @@ html{scroll-padding-top:calc(var(--head-h,64px) + 14px)}
 }
 @media(max-width:359px){.head-cta .cta-label{display:none}.head-cta{width:38px;height:38px;padding:0;border-radius:10px}}
 @media(min-width:980px){.drawer{display:none}}
+
+/* ===== materials & motors section ===== */
+.mat-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mat-badge{display:inline-block;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700;color:var(--deep);line-height:1.5}
+.mat-h{font-size:1.02rem;color:var(--deep);font-weight:800;margin-bottom:6px}
+.mat-h span{display:block;font-weight:600;font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.8}
+.mat-block{margin-top:clamp(26px,3.6vw,42px)}
+.mat-grid{display:grid;grid-template-columns:1fr;gap:clamp(10px,1.4vw,14px);margin-top:14px}
+@media(min-width:600px){.mat-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.mat-grid{grid-template-columns:repeat(4,1fr)}}
+.mat-grid--2{grid-template-columns:1fr}
+@media(min-width:760px){.mat-grid--2{grid-template-columns:1fr 1fr}}
+.mat-strip{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:.92rem;color:var(--muted);line-height:2.1}
+.mat-strip b{color:var(--deep);font-weight:800;margin-inline-end:4px}
+.mat-strip i{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}
+.mat-strip .sp{color:#c9c2b6;margin-inline:7px}
+.mat-card{background:#fff;border:1px solid var(--line);border-top:2px solid var(--orange);border-radius:12px;padding:14px 16px 14px}
+.mat-img{margin:0 0 12px;height:150px;padding:6px;border-radius:10px;background:var(--ivory);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mat-img--m{height:132px}
+.mat-img img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block;mix-blend-mode:multiply}
+.mat-card .mt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mat-card .mt b{font-size:1.12rem;font-weight:800;color:var(--deep);letter-spacing:.2px}
+.mat-card .mt em{font-style:normal;font-size:.85rem;font-weight:700;color:var(--orange-deep);white-space:nowrap}
+.mat-card .tag{display:inline-block;margin-top:8px;font-size:.76rem;font-weight:700;color:#fff;background:var(--teal);border-radius:6px;padding:3px 9px}
+.mat-card dl{margin:10px 0 0}
+.mat-card dl>div{display:flex;justify-content:space-between;gap:10px;padding-block:7px;border-top:1px solid var(--line);font-size:.9rem}
+.mat-card dt{color:var(--muted)}
+.mat-card dd{margin:0;font-weight:700;color:var(--ink);text-align:end;white-space:nowrap}
+.mat-card p{font-size:.9rem;color:var(--muted);line-height:1.85;margin-top:8px}
+.mat-note{margin-top:16px;font-size:.9rem;color:var(--muted);line-height:1.9}
+.mat-cta{margin-top:clamp(22px,3vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.mat-cta p{font-size:.95rem;color:var(--muted)}
+@media(max-width:599px){.mat-card{padding:12px 13px 11px}.mat-card dl>div{padding-block:5px;font-size:.86rem}
+.mat-card .mt b{font-size:1.05rem}.mat-card p{font-size:.86rem;margin-top:6px}
+.mat-img{height:118px;margin-bottom:10px}.mat-img--m{height:108px}.mat-badge{font-size:.8rem;padding:6px 12px}}
+
 </style>
 </head>
 <body>
@@ -303,6 +339,7 @@ html{scroll-padding-top:calc(var(--head-h,64px) + 14px)}
 <nav class="nav" aria-label="أقسام الصفحة">
 <a href="#services">خدماتنا</a>
 <a href="#why">ليه سمارت شتر</a>
+<a href="#materials">الخامات والمواتير</a>
 <a href="#work">من شغلنا</a>
 <a href="#calc">حاسبة السعر</a>
 <a href="#areas">مناطق الخدمة</a>
@@ -319,6 +356,7 @@ html{scroll-padding-top:calc(var(--head-h,64px) + 14px)}
 <nav aria-label="أقسام الصفحة">
 <a class="d-link" href="#services">خدماتنا</a>
 <a class="d-link" href="#why">ليه سمارت شتر</a>
+<a class="d-link" href="#materials">الخامات والمواتير</a>
 <a class="d-link" href="#work">من شغلنا</a>
 <a class="d-link" href="#calc">حاسبة السعر</a>
 <a class="d-link" href="#areas">مناطق الخدمة</a>
@@ -410,6 +448,48 @@ html{scroll-padding-top:calc(var(--head-h,64px) + 14px)}
 </div>
 </section>
 
+
+<section class="section section--ivory" id="materials">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow">الخامات والمواتير</p>
+<h2>الخامات اللي بنشتغل بيها</h2>
+<p>شرائح الفوم، وشرائح الأمان، والمواسير والعلب، والمواتير. اختار الشريحة والموتور على حسب مقاس الفتحة عندك.</p>
+<div class="mat-badges">
+<span class="mat-badge">أجود الخامات</span>
+<span class="mat-badge">موزع معتمد لمصنع النيل</span>
+<span class="mat-badge">ضمان ٣ سنين، وضمان ٥ سنين على المواتير</span>
+</div>
+</div>
+
+<div class="mat-block" id="mat-foam">
+<h3 class="mat-h">شرائح الفوم<span>شرائح محشوة فوم، للشبابيك والفتحات العادية. المقاس اللي جنب كل شريحة هو ارتفاعها بالمليمتر.</span></h3>
+<div class="mat-grid"><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-eco.webp" alt="شريحة شيش حصيرة ECO مقاس 39 مم" width="193" height="208" loading="lazy" decoding="async"></figure><div class="mt"><b>ECO</b><em>39 مم</em></div><dl><div><dt>فوم عادي</dt><dd>2.5 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>—</dd></div><div><dt>وزن المتر</dt><dd>2.35 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-pio.webp" alt="شريحة شيش حصيرة PIO مقاس 42.5 مم" width="171" height="191" loading="lazy" decoding="async"></figure><div class="mt"><b>PIO</b><em>42.5 مم</em></div><dl><div><dt>فوم عادي</dt><dd>3 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>3.5 م</dd></div><div><dt>وزن المتر</dt><dd>2.55 / 3.32 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-bk.webp" alt="شريحة شيش حصيرة BK مقاس 50 مم" width="228" height="234" loading="lazy" decoding="async"></figure><div class="mt"><b>BK</b><em>50 مم</em></div><dl><div><dt>فوم عادي</dt><dd>3.5 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>4.5 م</dd></div><div><dt>وزن المتر</dt><dd>2.5 / 3.3 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-ngs.webp" alt="شريحة شيش حصيرة NGS مقاس 50 مم" width="209" height="257" loading="lazy" decoding="async"></figure><div class="mt"><b>NGS</b><em>50 مم</em></div><dl><div><dt>فوم عادي</dt><dd>4 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>5 م</dd></div><div><dt>وزن المتر</dt><dd>حسب النوع</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-cls.webp" alt="شريحة شيش حصيرة CLS مقاس 55 مم" width="187" height="200" loading="lazy" decoding="async"></figure><div class="mt"><b>CLS</b><em>55 مم</em></div><dl><div><dt>فوم عادي</dt><dd>4 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>4.5 م</dd></div><div><dt>وزن المتر</dt><dd>3 / 3.75 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-win.webp" alt="شريحة شيش حصيرة WIN مقاس 55 مم" width="168" height="198" loading="lazy" decoding="async"></figure><div class="mt"><b>WIN</b><em>55 مم</em></div><dl><div><dt>فوم عادي</dt><dd>4 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>4.5 م</dd></div><div><dt>وزن المتر</dt><dd>2.5 / 3.6 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-tera.webp" alt="شريحة شيش حصيرة TERA مقاس 58 مم" width="155" height="161" loading="lazy" decoding="async"></figure><div class="mt"><b>TERA</b><em>58 مم</em></div><dl><div><dt>فوم عادي</dt><dd>4.5 م</dd></div><div><dt>فوم عالي الكثافة</dt><dd>5 م</dd></div><div><dt>وزن المتر</dt><dd>2.85 / 4.1 كجم</dd></div></dl></article></div>
+<p class="mat-note">«أقصى عرض» يعني أقصى عرض فتحة تناسبها الشريحة. وأرقام الوزن: الأول للفوم العادي والتاني لفوم عالي الكثافة.</p>
+</div>
+
+<div class="mat-block" id="mat-security">
+<h3 class="mat-h">شرائح الأمان<span>شرائح أتقل وأقوى للفتحات اللي محتاجة حماية أكتر، وزنها من 7.7 لـ10.8 كجم في المتر.</span></h3>
+<div class="mat-grid"><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-sec.webp" alt="شريحة أمان SEC مقاس 39 مم" width="209" height="180" loading="lazy" decoding="async"></figure><div class="mt"><b>SEC</b><em>39 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>4 م</dd></div><div><dt>وزن المتر</dt><dd>9.5 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-msafe.webp" alt="شريحة أمان M.SAFE مقاس 41.45 مم" width="225" height="177" loading="lazy" decoding="async"></figure><div class="mt"><b>M.SAFE</b><em>41.45 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>4 م</dd></div><div><dt>وزن المتر</dt><dd>7.7 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-nzinc.webp" alt="شريحة أمان N.ZINC مقاس 50 مم" width="199" height="210" loading="lazy" decoding="async"></figure><div class="mt"><b>N.ZINC</b><em>50 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>5 م</dd></div><div><dt>وزن المتر</dt><dd>10.8 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-ngss.webp" alt="شريحة أمان NGSS مقاس 50 مم" width="170" height="208" loading="lazy" decoding="async"></figure><div class="mt"><b>NGSS</b><em>50 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>5 م</dd></div><div><dt>وزن المتر</dt><dd>10.8 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-zinc.webp" alt="شريحة أمان ZINC مقاس 55 مم" width="172" height="176" loading="lazy" decoding="async"></figure><div class="mt"><b>ZINC</b><em>55 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>4 م عادي / 5 م هارد</dd></div><div><dt>وزن المتر</dt><dd>8.6 / 9.33 كجم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/slat-safe.webp" alt="شريحة أمان SAFE مقاس 55 مم" width="208" height="177" loading="lazy" decoding="async"></figure><div class="mt"><b>SAFE</b><em>55 مم</em></div><dl><div><dt>أقصى عرض</dt><dd>5 م</dd></div><div><dt>وزن المتر</dt><dd>8.5 كجم</dd></div></dl></article></div>
+</div>
+
+<div class="mat-block" id="mat-hardware">
+<h3 class="mat-h">المواسير والعلب والمجاري<span>اللي بتركب مع الشيش: طنبور، وصندوق، ومجرى جانبي.</span></h3>
+<div class="mat-grid mat-grid--2"><article class="mat-card"><figure class="mat-img"><img src="images/products/hardware-tubes.webp" alt="ماسورة شيش حصيرة ثمانية" width="209" height="208" loading="lazy" decoding="async"></figure><div class="mt"><b>مواسير</b></div><dl><div><dt>ثماني 6 سم</dt><dd>سماكة 0.5 / 0.6 مم</dd></div><div><dt>ثماني 7 سم</dt><dd>سماكة 0.9 / 1.2 / 1.5 مم</dd></div><div><dt>ثماني 9 سم</dt><dd>سماكة 1.5 مم</dd></div><div><dt>دائري 10.2 سم</dt><dd>سماكة 2.5 مم</dd></div></dl></article><article class="mat-card"><figure class="mat-img"><img src="images/products/hardware-box.webp" alt="صندوق Domino Box لشيش حصيرة" width="308" height="271" loading="lazy" decoding="async"></figure><div class="mt"><b>علب</b></div><p><span dir="ltr">Domino · Mega · Delta · Square</span><br>كل نوع ليه نسخة Side Box.<br>الصورة: صندوق Domino</p><dl><div><dt>المقاسات</dt><dd>150 – 300 مم</dd></div><div><dt>Square R</dt><dd>205 مم</dd></div><div><dt>نسخ Side Box</dt><dd>متاحة لكل نوع</dd></div><div><dt>الألوان</dt><dd>أي لون بالطلب</dd></div></dl></article></div><p class="mat-strip"><b>مجاري جانبية:</b> <i>Small 8 سم</i><span class="sp">·</span><i>Mid 8 سم</i><span class="sp">·</span><i>BK 8 سم</i><span class="sp">·</span><i>Wide 8 سم</i></p>
+</div>
+
+<div class="mat-block" id="mat-motors">
+<h3 class="mat-h">المواتير<span>بنختار قدرة الموتور (النيوتن) على حسب وزن الشيش ومقاس الفتحة.</span></h3>
+<div class="mat-grid"><article class="mat-card"><figure class="mat-img mat-img--m"><img src="images/products/motor-nileasa.webp" alt="موتور Nile&asa لشيش حصيرة" width="382" height="209" loading="lazy" decoding="async"></figure><div class="mt"><b>Nile&amp;asa</b></div><p><span class="tag">إيطالي · ضمان ٥ سنين</span></p><dl><div><dt>قدرة الموتور</dt><dd>6 – 50 نيوتن</dd></div><div><dt>سرعة القدرة</dt><dd>17 لفة/دقيقة</dd></div><div><dt>قدرة عالية</dt><dd>80 و 120 نيوتن</dd></div><div><dt>سرعة القدرة العالية</dt><dd>12 لفة/دقيقة</dd></div><div><dt>الكهرباء</dt><dd>230 فولت / 50 هرتز</dd></div><div><dt>الحماية</dt><dd>IP44 · عزل Class I</dd></div><div><dt>حماية حرارية</dt><dd>4 دقايق</dd></div></dl></article><article class="mat-card"><figure class="mat-img mat-img--m"><img src="images/products/motor-somfy.webp" alt="موتور Somfy لشيش حصيرة" width="385" height="149" loading="lazy" decoding="async"></figure><div class="mt"><b>Somfy</b></div><dl><div><dt>LT50</dt><dd>6 – 40 نيوتن</dd></div><div><dt>LT60</dt><dd>60 – 120 نيوتن</dd></div><div><dt>Altus IO</dt><dd>55 – 120 نيوتن</dd></div><div><dt>الكهرباء</dt><dd>230 فولت / 50 هرتز</dd></div><div><dt>الحماية</dt><dd>IP44</dd></div><div><dt>حماية حرارية</dt><dd>4 دقايق</dd></div></dl></article><article class="mat-card"><figure class="mat-img mat-img--m"><img src="images/products/motor-simu.webp" alt="موتور Simu لشيش حصيرة" width="355" height="149" loading="lazy" decoding="async"></figure><div class="mt"><b>Simu</b></div><dl><div><dt>المدى الأول</dt><dd>5 – 50 نيوتن</dd></div><div><dt>المدى الثاني</dt><dd>60 – 120 نيوتن</dd></div><div><dt>نسخة راديو</dt><dd>10 – 50 نيوتن</dd></div><div><dt>الكهرباء</dt><dd>230 فولت / 50 هرتز</dd></div><div><dt>الحماية</dt><dd>IP44</dd></div><div><dt>حماية حرارية</dt><dd>4 دقايق</dd></div></dl></article><article class="mat-card"><figure class="mat-img mat-img--m"><img src="images/products/motor-aok.webp" alt="موتور A-OK لشيش حصيرة" width="472" height="66" loading="lazy" decoding="async"></figure><div class="mt"><b>A-OK</b></div><dl><div><dt>AM45</dt><dd>10 – 65 نيوتن</dd></div><div><dt>AM60</dt><dd>60 – 140 نيوتن</dd></div><div><dt>الكهرباء</dt><dd>230 فولت / 50 هرتز</dd></div><div><dt>الحماية</dt><dd>IP44</dd></div><div><dt>حماية حرارية</dt><dd>4 دقايق</dd></div></dl></article></div>
+<p class="mat-note">التحكم: ريموت Nile Control بقناة واحدة أو 6 قنوات، وفيه فانكشن حفظ وضعية مفضلة. والموتور بيشتغل كمان بمفتاح عادي أو سيستم أتوميشن.</p>
+</div>
+
+<div class="mat-cta">
+<a class="btn btn-primary" href="https://wa.me/201110721272?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%86%D9%87%D9%8A%20%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9%20%D9%88%D9%85%D9%88%D8%AA%D9%88%D8%B1%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D9%85%D9%82%D8%A7%D8%B3%20%D9%81%D8%AA%D8%AD%D8%AA%D9%8A">ابعت مقاس الفتحة على واتساب</a>
+<p>مش عارف تختار أنهي شريحة أو موتور؟ ابعتلنا مقاس الفتحة وهنقولك الأنسب.</p>
+</div>
+</div>
+</section>
 <section class="section" id="work">
 <div class="wrap">
 <div class="sec-head">
